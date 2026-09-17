@@ -1,6 +1,6 @@
 # MRI Brain Age Prediction
 
-**1st Place Solution** — King's College London Machine Learning Competition
+**1st Place Solution**, King's College London Machine Learning Competition
 
 A machine learning pipeline for predicting biological brain age from MRI-derived morphometric features. This project achieved the highest predictive accuracy among all submissions in the cohort, demonstrating the effectiveness of Bayesian Ridge regression with appropriate preprocessing for neuroimaging data.
 
@@ -8,7 +8,7 @@ A machine learning pipeline for predicting biological brain age from MRI-derived
 
 ## Overview
 
-Brain age prediction from structural MRI has emerged as a powerful biomarker for assessing brain health and identifying accelerated ageing associated with neurodegenerative diseases. The difference between predicted brain age and chronological age — known as the **brain age gap** — has been linked to cognitive decline, dementia risk, and various neurological conditions.
+Brain age prediction from structural MRI has emerged as a powerful biomarker for assessing brain health and identifying accelerated ageing associated with neurodegenerative diseases. The difference between predicted brain age and chronological age, known as the **brain age gap**, has been linked to cognitive decline, dementia risk, and various neurological conditions.
 
 This project implements a complete machine learning pipeline that:
 - Predicts chronological age from 292 MRI-derived brain morphometry features
@@ -31,9 +31,9 @@ The winning model uses **Bayesian Ridge regression** with **PowerTransformer** p
 | **Target Variable** | Chronological age |
 
 The dataset presents several challenges typical of real-world neuroimaging studies:
-- **Heterogeneous acquisition parameters** — Different scanner field strengths introduce systematic variations in feature values
-- **Diagnostic confounds** — Neurodegenerative conditions affect brain structure independently of age
-- **Class imbalance** — Unequal representation across diagnostic categories
+- **Heterogeneous acquisition parameters**: different scanner field strengths introduce systematic variations in feature values
+- **Diagnostic confounds**: neurodegenerative conditions affect brain structure independently of age
+- **Class imbalance**: unequal representation across diagnostic categories
 
 These challenges were addressed through stratified sampling that preserved the joint distribution of age, diagnosis, and field strength across train/test splits.
 
@@ -58,8 +58,8 @@ The `exploration.ipynb` notebook documents the complete model selection process,
 - 80/20 train/lockbox split preserving joint distribution
 
 **Feature Scaling:**
-- **Winning model:** PowerTransformer (Yeo-Johnson) — handles non-Gaussian distributions and stabilises variance
-- **Alternative model:** RobustScaler — resistant to outliers using median and IQR
+- **Winning model:** PowerTransformer (Yeo-Johnson), which handles non-Gaussian distributions and stabilises variance
+- **Alternative model:** RobustScaler, resistant to outliers using median and IQR
 
 ### Model Architectures
 
@@ -110,9 +110,9 @@ Pipeline([
 
 2. **PowerTransformer improved performance** compared to RobustScaler, indicating that normalising feature distributions provides greater benefit than outlier resistance for this dataset.
 
-3. **Stratified sampling was critical** — preliminary experiments without stratification showed significant performance degradation due to distribution shift between training and test sets.
+3. **Stratified sampling was critical.** Preliminary experiments without stratification showed significant performance degradation due to distribution shift between training and test sets.
 
-4. **The brain age gap is meaningful** — The ~4.5 year MAE is consistent with state-of-the-art brain age models in the literature, and the R² of 0.43 indicates substantial predictive signal in the morphometric features.
+4. **The brain age gap is meaningful.** The ~4.5 year MAE is consistent with state-of-the-art brain age models in the literature, and the R² of 0.43 indicates substantial predictive signal in the morphometric features.
 
 ---
 
@@ -140,7 +140,7 @@ Pipeline([
 
 | Package | Purpose |
 |---------|---------|
-| `scikit-learn` | Core ML framework — models, preprocessing, evaluation |
+| `scikit-learn` | Core ML framework: models, preprocessing, evaluation |
 | `optuna` | Hyperparameter optimisation with Bayesian search |
 | `pandas` | Data manipulation and analysis |
 | `numpy` | Numerical computation |
@@ -237,16 +237,16 @@ jupyter notebook exploration.ipynb
 
 ## Future Directions
 
-- **Deep learning approaches** — Investigate neural network architectures for potentially improved feature learning
-- **Multi-site harmonisation** — Apply ComBat or similar methods to reduce scanner-related variance
-- **Longitudinal prediction** — Extend to predict rate of brain ageing over time
-- **Clinical validation** — Assess brain age gap as a biomarker for cognitive outcomes
+- **Deep learning approaches**: investigate neural network architectures for potentially improved feature learning
+- **Multi-site harmonisation**: apply ComBat or similar methods to reduce scanner-related variance
+- **Longitudinal prediction**: extend to predict rate of brain ageing over time
+- **Clinical validation**: assess brain age gap as a biomarker for cognitive outcomes
 
 ---
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
 ---
 
@@ -254,4 +254,4 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 
 **Alban Malaj**
 
-*King's College London — Machine Learning, Year 4*
+*King's College London, Machine Learning, Year 4*
